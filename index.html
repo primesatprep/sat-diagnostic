@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime SAT Diagnostic</title>
+<meta name="description" content="The 20-minute diagnostic for your Prime SAT Score Audit.">
+<meta property="og:title" content="Prime SAT Diagnostic">
+<meta property="og:description" content="15 questions, 20 minutes. Step one of your Prime SAT Score Audit.">
+<meta name="theme-color" content="#231815">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E8730A'/%3E%3Cpath d='M10 25V7h7.5a5.8 5.8 0 0 1 0 11.6H14V25z M14 11v4h3.2a2 2 0 0 0 0-4z' fill='%23231815' fill-rule='evenodd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light;--orange:#E8730A;--amber:#FFB20F;--cream:#FFF1DE;--paper:#FFFAF2;--ink:#231815;--rust:#A84304;--soft:#6B574B;--line:#D9C9B2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul,ol,figure{margin:0}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.06;text-transform:uppercase;text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:18px}
+.brand{font:600 24px/1 "Playfair Display",Georgia,serif;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.card{background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;box-shadow:7px 7px 0 var(--ink);padding:24px}
+button,.btn{font:600 16px/1.2 Poppins,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.btn{display:inline-block;min-height:48px;padding:14px 26px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper);text-decoration:none;text-align:center}
+.btn.go{background:var(--ink);color:var(--amber)}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.link{background:none;border:0;padding:10px 4px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.preview{background:var(--amber);font-weight:600;font-size:14px;text-align:center;padding:8px 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+
+/* start, between and finish screens */
+.hero{background:var(--orange);position:relative;overflow:hidden;min-height:100vh;padding-block:26px 56px}
+.hero::before{content:"";position:absolute;right:-150px;top:-170px;width:460px;height:460px;border-radius:50%;background:var(--amber)}
+.hero .wrap{position:relative;display:grid;gap:34px}
+.two{display:grid;gap:34px;align-items:center}
+@media (min-width:900px){.two{grid-template-columns:1.1fr .9fr;gap:56px;padding-top:4vh}}
+.hero h1{font-size:clamp(46px,8.4vw,92px)}
+.hl{display:inline-block;background:var(--cream);padding:0 .12em;transform:rotate(-1.5deg)}
+.lead{font-size:18px;font-weight:500;max-width:44ch;margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 28px;margin-top:26px}
+.facts b{display:block;font:400 38px/1 Anton,Impact,sans-serif}
+.facts span{font-weight:600;font-size:14px}
+form{display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text],input[type=email]{font:500 17px/1.2 Poppins,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:13px 14px;width:100%}
+.rules{padding-left:20px;display:grid;gap:7px;font-size:15px}
+.err{color:#9B1C00;font-weight:600;font-size:14px}
+.fine{font-size:13px;color:var(--soft)}
+.trap{position:absolute;left:-9999px}
+.col{display:grid;gap:18px}
+.card h2{font-size:32px}
+.code{width:100%;height:92px;font:13px/1.4 ui-monospace,Consolas,monospace;border:2px solid var(--ink);border-radius:12px;padding:10px;background:#fff;color:var(--ink);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* test screen */
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--cream)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:9px}
+.top .brand{color:var(--amber);font-size:20px}
+.top small{display:block;font-size:13px;margin-top:3px}
+.clock{font:600 22px/1 Poppins,sans-serif;font-variant-numeric:tabular-nums;background:#3A2A24;border-radius:10px;padding:10px 12px}
+.clock.low{background:var(--amber);color:var(--ink)}
+.bar{height:5px;background:#3A2A24}.bar i{display:block;height:100%;background:var(--orange)}
+.test{padding-block:22px 110px}
+.sheet{background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.pane{padding:22px 18px}
+.passage{background:var(--paper);border-bottom:2px solid var(--line)}
+@media (min-width:900px){.sheet.rw{display:grid;grid-template-columns:1fr 1fr}.passage{border-bottom:0;border-right:2px solid var(--line)}.pane{padding:30px}}
+.sheet.math{max-width:760px;margin-inline:auto}
+.passage,.ask,.opt>span:last-child{font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.6}
+.passage{display:grid;gap:16px;align-content:start}
+.passage ul{padding-left:20px;display:grid;gap:7px}
+.passage u{text-underline-offset:4px}
+.ask{display:grid;gap:14px;margin-bottom:18px}
+.blank{display:inline-block;width:4.6em;border-bottom:2px solid currentColor;height:.9em}
+.eq{text-align:center;font-size:20px;line-height:1.8}
+.num{display:inline-grid;place-items:center;background:var(--ink);color:var(--cream);font:600 15px/1 Poppins,sans-serif;border-radius:8px;min-width:34px;height:32px;padding:0 9px}
+.qh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.tog input,.guess input{width:20px;height:20px;accent-color:var(--orange);margin:0;flex:none}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.opt{display:flex;gap:13px;align-items:flex-start;border:2px solid var(--line);border-radius:13px;padding:11px 13px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--ink)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;font-size:14px}
+.opt>span:last-child{font-size:17px;line-height:1.45;padding-top:2px}
+.opt:has(:checked){border-color:var(--ink);background:var(--cream)}
+.opt:has(:checked) b{background:var(--orange)}
+.opt:has(:focus-visible){outline:3px solid var(--rust);outline-offset:2px}
+.guess{display:flex;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line);font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
+.grid input{font-size:24px;max-width:220px}
+.grid p{font-size:14px;color:var(--soft);margin-top:9px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:0 auto;font-size:16px}
+caption,figcaption{font-weight:600;font-size:16px;text-align:center;padding-bottom:9px}
+td,th{border:1px solid var(--soft);padding:6px 12px;text-align:center;font-variant-numeric:tabular-nums}
+th{background:var(--cream);font-weight:600}
+@media (max-width:420px){td,th{padding:6px 8px;font-size:15px}}
+figure svg{display:block;width:100%;max-width:440px;margin:0 auto}
+figure text{font:12.5px Poppins,sans-serif;fill:var(--ink)}figure .n{font-weight:600}
+.foot{position:fixed;inset:auto 0 0;background:var(--cream);border-top:2px solid var(--ink);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:9px}
+.foot .btn{padding:11px 20px;min-height:46px}
+.foot .link{font-size:15px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px}
+.map button{position:relative;height:52px;border:2px dashed var(--soft);border-radius:12px;background:#fff}
+.map .done{border:2px solid var(--ink);background:var(--orange)}
+.map .flag::after{content:"Flag";position:absolute;top:-9px;right:-5px;background:var(--ink);color:var(--amber);font-size:11px;padding:3px 6px;border-radius:6px}
+.mid{max-width:640px;margin:0 auto;display:grid;gap:18px}
+</style>
+</head>
+<body>
+<div class="preview" id="preview" hidden>Preview: this copy is not connected yet, so answers are not sent to anyone.</div>
+<div id="app"></div>
+<noscript><p style="padding:24px">Please turn on JavaScript to take the diagnostic.</p></noscript>
+<script src="config.js"></script>
+<script>
+{
+/* Prime SAT Diagnostic. The answer key is NOT in this file: scoring happens in the private script. */
+const CFG = window.PRIME_CONFIG || {};
+const Q = [
+{"id":"RW1","sec":0,"passage":"<p>When touched, the leaves of the plant <i>Mimosa pudica</i> fold shut, a response thought to protect it from being eaten. In one experiment, biologist Monica Gagliano and her colleagues repeatedly dropped potted mimosas a short, harmless distance. At first the plants folded their leaves with each drop, but before long they stopped reacting. The researchers concluded that the plants had learned to <span class=\"blank\"><span class=\"sr\">blank</span></span> a disturbance that posed no real threat.</p>","prompt":"Which choice completes the text with the most logical and precise word or phrase?","choices":["anticipate","disregard","amplify","replicate"]},
+{"id":"RW2","sec":0,"passage":"<p>Desert ants of the genus <i>Cataglyphis</i> wander along winding paths as they search for food, yet they return to their nests in nearly straight lines, even across ground with few landmarks. How do they know how far to travel? In a 2006 study, researchers led by Matthias Wittlinger lengthened the legs of some ants with tiny stilts just before the ants began the trip home. <u>These ants walked well past the nest before stopping to look for it.</u> The result suggests that the ants measure distance by keeping a kind of count of their steps.</p>","prompt":"Which choice best describes the function of the underlined sentence in the text as a whole?","choices":["It introduces the question that the researchers designed their study to answer.","It identifies a flaw in the researchers’ method that the text goes on to explain.","It presents an outcome that the text goes on to interpret as evidence of how the ants measure distance.","It describes a behavior that casts doubt on the explanation offered in the sentence that follows it."]},
+{"id":"RW3","sec":0,"passage":"<figure><figcaption>Percentage of a Passage Recalled, by Study Method</figcaption>\n<svg viewBox=\"0 0 420 290\" role=\"img\" aria-label=\"Bar graph. Read again: 81 percent after 5 minutes, 54 percent after 2 days, 42 percent after 1 week. Practice test: 75 percent, 68 percent and 56 percent.\">\n<line x1=\"46\" x2=\"408\" y1=\"214\" y2=\"214\" stroke=\"#D9C9B2\"/><text x=\"38\" y=\"218\" text-anchor=\"end\">0</text><line x1=\"46\" x2=\"408\" y1=\"174\" y2=\"174\" stroke=\"#D9C9B2\"/><text x=\"38\" y=\"178\" text-anchor=\"end\">20</text><line x1=\"46\" x2=\"408\" y1=\"134\" y2=\"134\" stroke=\"#D9C9B2\"/><text x=\"38\" y=\"138\" text-anchor=\"end\">40</text><line x1=\"46\" x2=\"408\" y1=\"94\" y2=\"94\" stroke=\"#D9C9B2\"/><text x=\"38\" y=\"98\" text-anchor=\"end\">60</text><line x1=\"46\" x2=\"408\" y1=\"54\" y2=\"54\" stroke=\"#D9C9B2\"/><text x=\"38\" y=\"58\" text-anchor=\"end\">80</text><line x1=\"46\" x2=\"408\" y1=\"14\" y2=\"14\" stroke=\"#D9C9B2\"/><text x=\"38\" y=\"18\" text-anchor=\"end\">100</text><rect x=\"72\" y=\"52\" width=\"34\" height=\"162\" fill=\"#E8730A\" stroke=\"#231815\"/><text x=\"89\" y=\"47\" text-anchor=\"middle\" class=\"n\">81</text><rect x=\"108\" y=\"64\" width=\"34\" height=\"150\" fill=\"#231815\" stroke=\"#231815\"/><text x=\"125\" y=\"59\" text-anchor=\"middle\" class=\"n\">75</text><text x=\"107\" y=\"232\" text-anchor=\"middle\">5 minutes</text><rect x=\"192\" y=\"106\" width=\"34\" height=\"108\" fill=\"#E8730A\" stroke=\"#231815\"/><text x=\"209\" y=\"101\" text-anchor=\"middle\" class=\"n\">54</text><rect x=\"228\" y=\"78\" width=\"34\" height=\"136\" fill=\"#231815\" stroke=\"#231815\"/><text x=\"245\" y=\"73\" text-anchor=\"middle\" class=\"n\">68</text><text x=\"227\" y=\"232\" text-anchor=\"middle\">2 days</text><rect x=\"312\" y=\"130\" width=\"34\" height=\"84\" fill=\"#E8730A\" stroke=\"#231815\"/><text x=\"329\" y=\"125\" text-anchor=\"middle\" class=\"n\">42</text><rect x=\"348\" y=\"101.99999999999999\" width=\"34\" height=\"112.00000000000001\" fill=\"#231815\" stroke=\"#231815\"/><text x=\"365\" y=\"96.99999999999999\" text-anchor=\"middle\" class=\"n\">56</text><text x=\"347\" y=\"232\" text-anchor=\"middle\">1 week</text><line x1=\"46\" x2=\"408\" y1=\"214\" y2=\"214\" stroke=\"#231815\"/>\n<text x=\"227\" y=\"254\" text-anchor=\"middle\">Time between studying and final test</text>\n<text x=\"12\" y=\"114\" text-anchor=\"middle\" transform=\"rotate(-90 12 114)\">Percent recalled</text>\n<rect x=\"104\" y=\"268\" width=\"13\" height=\"13\" fill=\"#E8730A\" stroke=\"#231815\"/><text x=\"123\" y=\"279\">Read again</text>\n<rect x=\"226\" y=\"268\" width=\"13\" height=\"13\" fill=\"#231815\"/><text x=\"245\" y=\"279\">Practice test</text></svg></figure><p>In a 2006 study, psychologists Henry Roediger and Jeffrey Karpicke had students read a short passage. Students then either read the passage again or took a practice test, writing down everything they could remember. The researchers later measured how much of the passage students could recall on a final test. The results suggest that the better study method depends on when the information will be needed: <span class=\"blank\"><span class=\"sr\">blank</span></span></p>","prompt":"Which choice most effectively uses data from the graph to complete the statement?","choices":["students who read the passage again recalled more than those who took a practice test after 5 minutes (81% versus 75%) but less after 1 week (42% versus 56%).","students who took a practice test recalled 68% of the passage after 2 days and 56% of the passage after 1 week.","students in both groups recalled a smaller percentage of the passage after 1 week than they did after 5 minutes.","students who read the passage again recalled 81% of it after 5 minutes, the highest percentage shown in the graph."]},
+{"id":"RW4","sec":0,"passage":"<p>To learn what people in medieval Europe read, historians often turn to the manuscripts that have survived, and religious texts make up a large share of these. But manuscripts did not all have an equal chance of surviving. Monasteries kept their books in protected libraries, in some cases for centuries. Books owned by merchants and other households, by contrast, were often used until they fell apart, or were taken apart so that their parchment could be reused. The proportion of religious texts among surviving manuscripts therefore <span class=\"blank\"><span class=\"sr\">blank</span></span></p>","prompt":"Which choice most logically completes the text?","choices":["shows that merchants and other households had little interest in religious texts.","suggests that monasteries owned few books on nonreligious subjects.","indicates that religious texts were produced with greater care than other texts were.","may overstate how common such texts were among all the books that people of the time owned."]},
+{"id":"RW5","sec":0,"passage":"<p>Tardigrades, microscopic creatures often found in moss and ocean sediment, can survive conditions that would quickly kill most other <span class=\"blank\"><span class=\"sr\">blank</span></span> extreme cold, intense radiation, and even the vacuum of outer space.</p>","prompt":"Which choice completes the text so that it conforms to the conventions of Standard English?","choices":["animals;","animals:","animals","animals,"]},
+{"id":"RW6","sec":0,"passage":"<p>Trained in the centuries-old tradition of miniature painting at the National College of Arts in Lahore, <span class=\"blank\"><span class=\"sr\">blank</span></span></p>","prompt":"Which choice completes the text so that it conforms to the conventions of Standard English?","choices":["Shahzia Sikander’s murals, animations, and sculptures have reimagined that tradition.","murals, animations, and sculptures by Shahzia Sikander have reimagined that tradition.","Shahzia Sikander has gone on to reimagine that tradition in murals, animations, and sculptures.","that tradition has been reimagined by Shahzia Sikander in murals, animations, and sculptures."]},
+{"id":"RW7","sec":0,"passage":"<p>Most of the world’s large rivers eventually empty into an ocean or a sea. The Okavango River in southern Africa, <span class=\"blank\"><span class=\"sr\">blank</span></span> ends inland. It spreads out into a vast delta in northern Botswana, where most of its water evaporates or is taken up by plants.</p>","prompt":"Which choice completes the text with the most logical transition?","choices":["similarly,","for example,","as a result,","by contrast,"]},
+{"id":"RW8","sec":0,"passage":"<p>While researching a topic, a student has taken the following notes:</p><ul>\n<li>A solar eclipse occurs when the Moon passes between Earth and the Sun.</li>\n<li>In a total solar eclipse, the Moon covers the Sun’s disk completely.</li>\n<li>In an annular solar eclipse, a bright ring of the Sun remains visible around the Moon.</li>\n<li>The Moon’s distance from Earth varies because its orbit is elliptical.</li>\n<li>When the Moon is farther from Earth, it appears smaller in the sky.</li>\n<li>Annular eclipses occur when the Moon is relatively far from Earth.</li></ul>","prompt":"The student wants to explain why an annular eclipse looks different from a total eclipse. Which choice most effectively uses relevant information from the notes to accomplish this goal?","choices":["Because the Moon appears smaller when it is farther from Earth, an annular eclipse leaves a bright ring of the Sun visible, whereas in a total eclipse the Moon covers the Sun completely.","In a total solar eclipse, the Moon covers the Sun’s disk completely, but in an annular solar eclipse, a bright ring of the Sun remains visible around the Moon.","The Moon’s distance from Earth varies because its orbit is elliptical, and the Moon appears smaller in the sky when it is farther from Earth.","A solar eclipse, which occurs when the Moon passes between Earth and the Sun, can be either total or annular."]},
+{"id":"M1","sec":1,"prompt":"<p>If 5<i>x</i> + 8 = 23, what is the value of 10<i>x</i> + 16 ?</p>","choices":["3","15","30","46"]},
+{"id":"M2","sec":1,"prompt":"<div class=\"scroll\"><table><caption>How Students Travel to School</caption>\n<thead><tr><th></th><th>Bus</th><th>Car</th><th>Walk</th><th>Total</th></tr></thead>\n<tbody><tr><th>Grade 11</th><td>40</td><td>22</td><td>18</td><td>80</td></tr>\n<tr><th>Grade 12</th><td>24</td><td>30</td><td>6</td><td>60</td></tr>\n<tr><th>Total</th><td>64</td><td>52</td><td>24</td><td>140</td></tr></tbody></table></div>\n<p>The table shows how 140 students travel to school. If one of the Grade 12 students is selected at random, what is the probability that the student travels by bus?</p>","choices":["6/35","3/8","2/5","16/35"]},
+{"id":"M3","sec":1,"prompt":"<p>The price of a textbook increased by 25% to $60. What was the price of the textbook, in dollars, before the increase?</p>","choices":["45","48","75","85"]},
+{"id":"M4","sec":1,"prompt":"<div class=\"eq\">2<i>x</i> + 6<i>y</i> = 10<br>3<i>x</i> + <i>ky</i> = 12</div><p>In the given system of equations, <i>k</i> is a constant. If the system has no solution, what is the value of <i>k</i> ?</p>","grid":true},
+{"id":"M5","sec":1,"prompt":"<p>The function <i>f</i> is defined by <i>f</i>(<i>x</i>) = (<i>x</i> + 3)(<i>x</i> − 9). What is the minimum value of <i>f</i>(<i>x</i>) ?</p>","choices":["−36","−27","3","9"]},
+{"id":"M6","sec":1,"prompt":"<div class=\"eq\">2<i>x</i><sup>2</sup> − 16<i>x</i> + <i>c</i> = 0</div><p>In the given equation, <i>c</i> is a constant. The two solutions to the equation differ by 2. What is the value of <i>c</i> ?</p>","grid":true},
+{"id":"M7","sec":1,"prompt":"<div class=\"eq\"><i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − 6<i>x</i> + 10<i>y</i> = 15</div><p>The graph of the given equation in the <i>xy</i>-plane is a circle. What is the length of the diameter of the circle?</p>","choices":["7","2√15","14","49"]}
+];
+const SEC = [
+  { name: "Reading and Writing", min: 9, q: Q.filter(q => q.sec === 0) },
+  { name: "Math", min: 11, q: Q.filter(q => q.sec === 1) }
+];
+const KEY = "prime-sat-diagnostic-1", L = "ABCD";
+const app = document.getElementById("app");
+const live = /^https:\/\/script\.google\.com\/.+\/exec$/.test(CFG.endpoint || "");
+document.getElementById("preview").hidden = live;
+
+const fresh = () => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), screen: "start", sec: 0, i: 0,
+  name: "", email: "", ans: {}, guess: {}, flag: {}, secs: {}, end: [0, 0], used: [0, 0], left: 0 });
+let S = fresh(), sending = false, last = 0;
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.id && o.screen) S = Object.assign(fresh(), o); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const cur = () => SEC[S.sec].q[S.i];
+const has = q => S.ans[q.id] !== undefined && S.ans[q.id] !== "";
+const leftSecs = () => Math.max(0, Math.ceil((S.end[S.sec] - Date.now()) / 1000));
+const mmss = t => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+const inTest = () => S.screen === "test" || S.screen === "review";
+
+/* ---- screens ---- */
+const start = () => `<div class="hero"><div class="wrap"><div class="brand">Prime SAT Prep</div><div class="two">
+<div><h1>Where are your points <span class="hl">going?</span></h1>
+<p class="lead">This diagnostic is step one of your Prime SAT Score Audit. We use your answers to build your live session and your one-page plan.</p>
+<div class="facts"><div><b>15</b><span>questions</span></div><div><b>20</b><span>minutes</span></div><div><b>1</b><span>attempt</span></div></div></div>
+<form class="card" id="f" novalidate>
+<h2>Before you start</h2>
+<ul class="rules"><li>Reading and Writing: 8 questions, 9 minutes. Math: 7 questions, 11 minutes.</li>
+<li>Each section has its own clock. It keeps running if you close the page.</li>
+<li>Wrong answers cost nothing, so answer everything. If you guess, tick “I guessed.”</li>
+<li>Have paper ready. A calculator is allowed in Math only.</li>
+<li>Work alone, without notes or AI. In Reading and Writing, we record how often you leave this page.</li></ul>
+<label class="f" for="name">Full name<input type="text" id="name" autocomplete="name" maxlength="80" value="${esc(S.name)}"></label>
+<label class="f" for="email">Email you applied with<input type="email" id="email" autocomplete="email" maxlength="120" value="${esc(S.email)}"></label>
+<label class="trap" aria-hidden="true">Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn go">Start Reading and Writing</button>
+<p class="fine">Your name, email and answers go to Prime SAT Prep for your Score Audit.</p>
+</form></div></div></div>`;
+
+const head = () => `<header class="top"><div class="wrap"><div><div class="brand">Prime SAT Prep</div><small>Section ${S.sec + 1} of 2: ${SEC[S.sec].name}</small></div>
+<div class="clock" id="clock" role="timer" aria-label="Time left">${mmss(leftSecs())}</div></div><div class="bar"><i id="bar"></i></div></header>`;
+
+function test() {
+  const q = cur(), s = SEC[S.sec], a = S.ans[q.id];
+  const ans = q.grid
+    ? `<div class="grid"><label class="f" for="g">Your answer<input type="text" id="g" inputmode="text" autocomplete="off" maxlength="6" value="${esc(a ?? "")}"></label><p id="gp">Type a number, such as 12, 3.5, -4 or 7/2.</p></div>`
+    : `<fieldset><legend class="sr">Answer choices</legend>${q.choices.map((c, k) => `<label class="opt"><input type="radio" name="c" value="${k}" ${a === k ? "checked" : ""}><b>${L[k]}</b><span>${c}</span></label>`).join("")}</fieldset>`;
+  const body = `<div class="qh"><span class="num">${S.i + 1}</span><label class="tog"><input type="checkbox" id="flag" ${S.flag[q.id] ? "checked" : ""}>Flag for later</label></div>
+<div class="ask">${q.sec ? q.prompt : `<p>${q.prompt}</p>`}</div>${ans}
+<label class="guess"><input type="checkbox" id="guess" ${S.guess[q.id] ? "checked" : ""}>I guessed on this one</label>`;
+  return head() + `<main class="wrap test"><div class="sheet ${q.sec ? "math" : "rw"}">${q.sec ? "" : `<div class="pane passage">${q.passage}</div>`}<div class="pane">${body}</div></div>
+${q.sec ? `<p style="text-align:center;margin-top:14px"><a href="https://www.desmos.com/calculator" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Open the Desmos calculator</a></p>` : ""}</main>
+<nav class="foot"><div class="wrap"><button class="btn" data-go="back" ${S.i ? "" : "disabled"}>Back</button><button class="link" data-go="review">Question ${S.i + 1} of ${s.q.length}</button><button class="btn go" data-go="next">${S.i === s.q.length - 1 ? "Review" : "Next"}</button></div></nav>`;
+}
+
+function review() {
+  const s = SEC[S.sec], n = s.q.filter(q => !has(q)).length;
+  return head() + `<main class="wrap test"><div class="card mid"><h2>Check your section</h2>
+<p>${n ? `${n} question${n > 1 ? "s are" : " is"} still blank. A guess costs nothing.` : "Every question is answered."} You can’t come back once you submit.</p>
+<div class="map">${s.q.map((q, k) => `<button data-q="${k}" class="${has(q) ? "done" : ""} ${S.flag[q.id] ? "flag" : ""}" aria-label="Question ${k + 1}, ${has(q) ? "answered" : "blank"}${S.flag[q.id] ? ", flagged" : ""}">${k + 1}</button>`).join("")}</div>
+<div class="row"><button class="btn go" data-go="submit">${S.sec ? "Submit my diagnostic" : "Submit and go to Math"}</button><button class="link" data-q="${S.i}">Keep working</button></div></div></main>`;
+}
+
+const between = () => `<div class="hero"><div class="wrap"><div class="brand">Prime SAT Prep</div><div class="col" style="max-width:640px">
+<h1>Halfway. <span class="hl">Math next.</span></h1><p class="lead" style="margin:0">7 questions in 11 minutes. Two of them ask you to type your answer. Get your paper and calculator, then start. The clock is stopped until you do.</p>
+<div><button class="btn go" data-go="math">Start Math</button></div></div></div></div>`;
+
+const sendScreen = failed => `<div class="hero"><div class="wrap"><div class="brand">Prime SAT Prep</div><div class="col" style="max-width:640px">
+<h1>${failed ? "Your answers are safe." : "Sending your answers"}</h1>
+${failed ? `<div class="card col"><p>They’re saved on this device, but we couldn’t send them. Check your internet and try again.</p>
+<div class="row"><button class="btn go" data-go="send">Try again</button></div>
+<p>Still stuck? Copy this code and send it to us on WhatsApp.</p>
+<textarea class="code" id="code" readonly aria-label="Answer code">${packed()}</textarea>
+<div class="row"><button class="btn" data-go="copy">Copy code</button>${/^\d{8,15}$/.test(CFG.whatsapp || "") ? `<a class="btn" href="https://wa.me/${CFG.whatsapp}" target="_blank" rel="noopener">Open WhatsApp</a>` : ""}</div></div>`
+  : `<p class="lead" style="margin:0" role="status">Keep this page open for a few seconds.</p>`}</div></div></div>`;
+
+const done = () => `<div class="hero"><div class="wrap"><div class="brand">Prime SAT Prep</div><div class="col" style="max-width:680px">
+<h1>Done, ${esc(S.name.split(/\s+/)[0])}. <span class="hl">Nice work.</span></h1>
+<div class="card col"><h2>What happens next</h2><ol class="rules" style="font-size:16px"><li>We go through your answers and timing.</li><li>In your 60-minute live session, you see where your points went and how to get them back.</li><li>You leave with a one-page plan built from this diagnostic.</li></ol>
+<p>You won’t see a score here. We go over it with you in the session.</p></div>
+${live ? "" : `<div><button class="btn" data-go="restart">Start the preview again</button></div>`}</div></div></div>`;
+
+function draw(top) {
+  app.innerHTML = { start, test, review, between, sending: () => sendScreen(false), failed: () => sendScreen(true), done }[S.screen]();
+  if (top) scrollTo(0, 0);
+  bar(); last = Date.now(); save();
+}
+function bar() {
+  const b = document.getElementById("bar"); if (!b) return;
+  const total = SEC[S.sec].min * 60, t = leftSecs(), c = document.getElementById("clock");
+  b.style.width = t / total * 100 + "%"; c.textContent = mmss(t); c.classList.toggle("low", t <= 120);
+}
+/* time spent on the question that is on screen */
+function stamp() {
+  if (S.screen === "test" && !document.hidden && last) { const id = cur().id; S.secs[id] = (S.secs[id] || 0) + (Date.now() - last) / 1000; }
+  last = Date.now();
+}
+function show(screen, i) { stamp(); if (i !== undefined) S.i = i; S.screen = screen; draw(true); }
+
+/* ---- flow ---- */
+function begin(sec) { S.sec = sec; S.i = 0; S.end[sec] = Date.now() + SEC[sec].min * 6e4; S.screen = "test"; draw(true); }
+function close() {
+  stamp(); S.used[S.sec] = SEC[S.sec].min * 60 - leftSecs();
+  if (S.sec === 0) { S.screen = "between"; draw(true); } else send();
+}
+const payload = () => ({ v: 1, id: S.id, name: S.name, email: S.email, ans: S.ans, guess: Object.keys(S.guess).filter(k => S.guess[k]),
+  secs: Object.fromEntries(Object.entries(S.secs).map(([k, n]) => [k, Math.round(n)])), used: S.used, left: S.left });
+const packed = () => "PRIME1." + btoa(unescape(encodeURIComponent(JSON.stringify(payload()))));
+async function send() {
+  if (sending) return; sending = true; S.screen = "sending"; draw(true);
+  let ok = !live;
+  for (let n = 0; n < 3 && !ok; n++) {
+    if (n) await new Promise(r => setTimeout(r, 1500 * n));
+    try { const r = await fetch(CFG.endpoint, { method: "POST", body: JSON.stringify(payload()) }); ok = (await r.json()).ok === true; } catch (e) {}
+  }
+  sending = false; S.screen = ok ? "done" : "failed"; draw(true);
+}
+
+/* ---- events ---- */
+app.addEventListener("submit", e => {
+  e.preventDefault();
+  if (document.getElementById("website").value) return;
+  S.name = document.getElementById("name").value.trim().replace(/\s+/g, " "); S.email = document.getElementById("email").value.trim();
+  const bad = S.name.length < 2 ? ["name", "Please enter your full name."] : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email) ? ["email", "Please check your email address."] : null;
+  if (bad) { document.getElementById("err").textContent = bad[1]; document.getElementById(bad[0]).focus(); return; }
+  begin(0);
+});
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-go],[data-q]"); if (!b) return;
+  if (b.dataset.q) return show("test", +b.dataset.q);
+  const n = SEC[S.sec].q.length;
+  ({ back: () => show("test", Math.max(0, S.i - 1)), next: () => S.i < n - 1 ? show("test", S.i + 1) : show("review"), review: () => show("review"),
+    submit: close, math: () => begin(1), send, restart: () => { S = fresh(); draw(true); },
+    copy: () => { const t = document.getElementById("code"); t.select(); try { navigator.clipboard.writeText(t.value).then(() => b.textContent = "Copied", () => {}); } catch (x) {} }
+  })[b.dataset.go]();
+});
+app.addEventListener("input", e => {
+  if (S.screen !== "test") return;
+  const id = cur().id, t = e.target;
+  if (t.name === "c") S.ans[id] = +t.value;
+  else if (t.id === "flag") S.flag[id] = t.checked;
+  else if (t.id === "guess") S.guess[id] = t.checked;
+  else if (t.id === "g") {
+    S.ans[id] = t.value.trim();
+    const ok = !S.ans[id] || /^[-−]?(\d+\.?\d*|\.\d+|\d+\/[1-9]\d*)$/.test(S.ans[id]);
+    document.getElementById("gp").textContent = ok ? "Type a number, such as 12, 3.5, -4 or 7/2." : "That isn’t a number yet. Leave out symbols such as $ or %.";
+  }
+  save();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (inTest() && S.sec === 0) S.left++; if (S.screen === "test" && last) { const id = cur().id; S.secs[id] = (S.secs[id] || 0) + (Date.now() - last) / 1000; } save(); }
+  last = Date.now();
+});
+setInterval(() => { if (inTest()) { bar(); if (leftSecs() === 0) close(); } }, 500);
+if (S.screen === "sending") S.screen = "failed";
+draw();
+}
+</script>
+</body>
+</html>
