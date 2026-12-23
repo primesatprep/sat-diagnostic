@@ -4,5 +4,7 @@ window.PRIME_CONFIG = {
   endpoint: "",
   // Optional: your WhatsApp number with country code, digits only, like 923001234567.
   // Used only if a student's answers can't be sent automatically.
-  whatsapp: ""
+  whatsapp: "",
+  // While endpoint is empty, students finish with an answer code to send you.
+  manual: true
 };

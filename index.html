@@ -145,7 +145,9 @@ const SEC = [
 const KEY = "prime-sat-diagnostic-1", L = "ABCD";
 const app = document.getElementById("app");
 const live = /^https:\/\/script\.google\.com\/.+\/exec$/.test(CFG.endpoint || "");
-document.getElementById("preview").hidden = live;
+// Until the script is connected, students can send their answers as a code instead.
+const manual = !live && CFG.manual === true;
+document.getElementById("preview").hidden = live || manual;
 
 const fresh = () => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), screen: "start", sec: 0, i: 0,
   name: "", email: "", ans: {}, guess: {}, flag: {}, secs: {}, end: [0, 0], used: [0, 0], left: 0 });
@@ -170,7 +172,7 @@ const start = () => `<div class="hero"><div class="wrap"><div class="brand">Prim
 <li>Each section has its own clock. It keeps running if you close the page.</li>
 <li>Wrong answers cost nothing, so answer everything. If you guess, tick “I guessed.”</li>
 <li>Have paper ready. A calculator is allowed in Math only.</li>
-<li>Work alone, without notes or AI. In Reading and Writing, we record how often you leave this page.</li></ul>
+${manual ? "<li>At the end you get an answer code to send us. You’re not finished until it’s sent.</li>" : ""}<li>Work alone, without notes or AI. In Reading and Writing, we record how often you leave this page.</li></ul>
 <label class="f" for="name">Full name<input type="text" id="name" autocomplete="name" maxlength="80" value="${esc(S.name)}"></label>
 <label class="f" for="email">Email you applied with<input type="email" id="email" autocomplete="email" maxlength="120" value="${esc(S.email)}"></label>
 <label class="trap" aria-hidden="true">Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
@@ -213,17 +215,25 @@ ${failed ? `<div class="card col"><p>They’re saved on this device, but we coul
 <div class="row"><button class="btn go" data-go="send">Try again</button></div>
 <p>Still stuck? Copy this code and send it to us on WhatsApp.</p>
 <textarea class="code" id="code" readonly aria-label="Answer code">${packed()}</textarea>
-<div class="row"><button class="btn" data-go="copy">Copy code</button>${/^\d{8,15}$/.test(CFG.whatsapp || "") ? `<a class="btn" href="https://wa.me/${CFG.whatsapp}" target="_blank" rel="noopener">Open WhatsApp</a>` : ""}</div></div>`
+<div class="row"><button class="btn" data-go="copy">Copy code</button>${waLink()}</div></div>`
   : `<p class="lead" style="margin:0" role="status">Keep this page open for a few seconds.</p>`}</div></div></div>`;
+
+const waLink = () => /^\d{8,15}$/.test(CFG.whatsapp || "") ? `<a class="btn" href="https://wa.me/${CFG.whatsapp}" target="_blank" rel="noopener">Open WhatsApp</a>` : "";
+const handoff = () => `<div class="hero"><div class="wrap"><div class="brand">Prime SAT Prep</div><div class="col" style="max-width:640px">
+<h1>One last step. <span class="hl">Send it.</span></h1>
+<div class="card col"><h2>Your answer code</h2><p>We can’t see your answers until you send this. Copy the whole code and message it to Prime SAT Prep, in the same chat where you got the test link.</p>
+<textarea class="code" id="code" readonly aria-label="Answer code">${packed()}</textarea>
+<div class="row"><button class="btn go" data-go="copy">Copy my code</button>${navigator.share ? `<button class="btn" data-go="share">Share it</button>` : ""}${waLink()}</div>
+<div class="row"><button class="link" data-go="sent">I’ve sent it</button></div></div></div></div></div>`;
 
 const done = () => `<div class="hero"><div class="wrap"><div class="brand">Prime SAT Prep</div><div class="col" style="max-width:680px">
 <h1>Done, ${esc(S.name.split(/\s+/)[0])}. <span class="hl">Nice work.</span></h1>
 <div class="card col"><h2>What happens next</h2><ol class="rules" style="font-size:16px"><li>We go through your answers and timing.</li><li>In your 60-minute live session, you see where your points went and how to get them back.</li><li>You leave with a one-page plan built from this diagnostic.</li></ol>
 <p>You won’t see a score here. We go over it with you in the session.</p></div>
-${live ? "" : `<div><button class="btn" data-go="restart">Start the preview again</button></div>`}</div></div></div>`;
+${manual ? `<div><button class="btn" data-go="handoff">Show my answer code again</button></div>` : live ? "" : `<div><button class="btn" data-go="restart">Start the preview again</button></div>`}</div></div></div>`;
 
 function draw(top) {
-  app.innerHTML = { start, test, review, between, sending: () => sendScreen(false), failed: () => sendScreen(true), done }[S.screen]();
+  app.innerHTML = { start, test, review, between, sending: () => sendScreen(false), failed: () => sendScreen(true), handoff, done }[S.screen]();
   if (top) scrollTo(0, 0);
   bar(); last = Date.now(); save();
 }
@@ -249,6 +259,7 @@ const payload = () => ({ v: 1, id: S.id, name: S.name, email: S.email, ans: S.an
   secs: Object.fromEntries(Object.entries(S.secs).map(([k, n]) => [k, Math.round(n)])), used: S.used, left: S.left });
 const packed = () => "PRIME1." + btoa(unescape(encodeURIComponent(JSON.stringify(payload()))));
 async function send() {
+  if (manual) { S.screen = "handoff"; return draw(true); }
   if (sending) return; sending = true; S.screen = "sending"; draw(true);
   let ok = !live;
   for (let n = 0; n < 3 && !ok; n++) {
@@ -273,6 +284,8 @@ app.addEventListener("click", e => {
   const n = SEC[S.sec].q.length;
   ({ back: () => show("test", Math.max(0, S.i - 1)), next: () => S.i < n - 1 ? show("test", S.i + 1) : show("review"), review: () => show("review"),
     submit: close, math: () => begin(1), send, restart: () => { S = fresh(); draw(true); },
+    sent: () => show("done"), handoff: () => show("handoff"),
+    share: () => navigator.share({ text: document.getElementById("code").value }).catch(() => {}),
     copy: () => { const t = document.getElementById("code"); t.select(); try { navigator.clipboard.writeText(t.value).then(() => b.textContent = "Copied", () => {}); } catch (x) {} }
   })[b.dataset.go]();
 });
@@ -295,6 +308,7 @@ document.addEventListener("visibilitychange", () => {
 });
 setInterval(() => { if (inTest()) { bar(); if (leftSecs() === 0) close(); } }, 500);
 if (S.screen === "sending") S.screen = "failed";
+if (S.screen === "handoff" && live) S.screen = "failed";  // connected since: let them send directly
 draw();
 }
 </script>
