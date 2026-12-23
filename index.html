@@ -172,7 +172,7 @@ const start = () => `<div class="hero"><div class="wrap"><div class="brand">Prim
 <li>Each section has its own clock. It keeps running if you close the page.</li>
 <li>Wrong answers cost nothing, so answer everything. If you guess, tick “I guessed.”</li>
 <li>Have paper ready. A calculator is allowed in Math only.</li>
-${manual ? "<li>At the end you get an answer code to send us. You’re not finished until it’s sent.</li>" : ""}<li>Work alone, without notes or AI. In Reading and Writing, we record how often you leave this page.</li></ul>
+${manual ? "<li>At the end you get an answer code to send us. You’re not finished until it’s sent.</li>" : ""}<li>Work alone, without notes or AI.</li></ul>
 <label class="f" for="name">Full name<input type="text" id="name" autocomplete="name" maxlength="80" value="${esc(S.name)}"></label>
 <label class="f" for="email">Email you applied with<input type="email" id="email" autocomplete="email" maxlength="120" value="${esc(S.email)}"></label>
 <label class="trap" aria-hidden="true">Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
@@ -228,7 +228,7 @@ const handoff = () => `<div class="hero"><div class="wrap"><div class="brand">Pr
 
 const done = () => `<div class="hero"><div class="wrap"><div class="brand">Prime SAT Prep</div><div class="col" style="max-width:680px">
 <h1>Done, ${esc(S.name.split(/\s+/)[0])}. <span class="hl">Nice work.</span></h1>
-<div class="card col"><h2>What happens next</h2><ol class="rules" style="font-size:16px"><li>We go through your answers and timing.</li><li>In your 60-minute live session, you see where your points went and how to get them back.</li><li>You leave with a one-page plan built from this diagnostic.</li></ol>
+<div class="card col"><h2>What happens next</h2><ol class="rules" style="font-size:16px"><li>We go through your answers.</li><li>In your 60-minute live session, you see where your points went and how to get them back.</li><li>You leave with a one-page plan built from this diagnostic.</li></ol>
 <p>You won’t see a score here. We mark it and get back to you.</p></div>
 ${manual ? `<div><button class="btn" data-go="handoff">Show my answer code again</button></div>` : live ? "" : `<div><button class="btn" data-go="restart">Start the preview again</button></div>`}</div></div></div>`;
 
